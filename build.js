@@ -17,6 +17,7 @@ const publicFiles = [
   'images/mercusys-mr30g.jpg',
   'images/tp-link-tl-wr850n.jpg',
   'images/gponlink-og.jpg',
+  'images/gponlink-og-v2.jpg',
   'settlements-data.js',
   'robots.txt',
   'sitemap.xml',
