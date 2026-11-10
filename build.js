@@ -3,15 +3,11 @@ import { renderTariffNotesMarkup, renderTariffsMarkup } from './tariffs.js'
 import { SETTLEMENTS_BY_OBLAST } from './settlements-data.js'
 
 const output = new URL('./dist/', import.meta.url)
+const stylesheets = ['styles.css', 'forms.css', 'brand.css', 'map.css', 'map-labels.css']
 const publicFiles = [
   'index.html',
   'app.js',
   'tariffs.js',
-  'styles.css',
-  'forms.css',
-  'brand.css',
-  'map.css',
-  'map-labels.css',
   'favicon.svg',
   'ukrtelecom-logo.png',
   'favicon.ico',
@@ -39,9 +35,16 @@ for (const file of publicFiles) {
 await cp(new URL('./cityhost/lead.php', import.meta.url), new URL('./dist/api/lead.php', import.meta.url))
 await writeFile(new URL('./dist/api/settlements.json', import.meta.url), JSON.stringify(SETTLEMENTS_BY_OBLAST), 'utf8')
 
+const css = []
+for (const file of stylesheets) css.push((await readFile(new URL(`./${file}`, import.meta.url), 'utf8')).replace(/^\uFEFF/, ''))
+await writeFile(new URL('./dist/site.css', import.meta.url), css.join('\n'), 'utf8')
+
 const indexPath = new URL('./dist/index.html', import.meta.url)
 const indexHtml = await readFile(indexPath, 'utf8')
+const stylesheetLinks = /(?:[ \t]*<link rel="stylesheet" href="\/(?:styles|forms|brand|map|map-labels)\.css">\r?\n?){5}/
+if (!stylesheetLinks.test(indexHtml)) throw new Error('Expected the five stylesheet links in index.html')
+const bundledHtml = indexHtml.replace(stylesheetLinks, '  <link rel="stylesheet" href="/site.css">\n')
 const tariffPlaceholder = '<div class="tariff-grid" id="tariff-grid"></div>'
-if (indexHtml.split(tariffPlaceholder).length !== 2) throw new Error('Expected exactly one tariff grid placeholder in index.html')
-await writeFile(indexPath, indexHtml.replace(tariffPlaceholder, '<div class="tariff-grid" id="tariff-grid">' + renderTariffsMarkup() + '</div><div class="tariff-offer-notes">' + renderTariffNotesMarkup() + '</div>'), 'utf8')
-console.log(`Built ${publicFiles.length + 2} public files into dist/`)
+if (bundledHtml.split(tariffPlaceholder).length !== 2) throw new Error('Expected exactly one tariff grid placeholder in index.html')
+await writeFile(indexPath, bundledHtml.replace(tariffPlaceholder, '<div class="tariff-grid" id="tariff-grid">' + renderTariffsMarkup() + '</div><div class="tariff-offer-notes">' + renderTariffNotesMarkup() + '</div>'), 'utf8')
+console.log(`Built ${publicFiles.length + 3} public files into dist/`)
