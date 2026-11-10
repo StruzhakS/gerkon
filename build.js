@@ -14,8 +14,13 @@ const publicFiles = [
   'map-labels.css',
   'favicon.svg',
   'ukrtelecom-logo.png',
-  'images/mercusys-mr30g.jpg',
-  'images/tp-link-tl-wr850n.jpg',
+  'favicon.ico',
+  'apple-touch-icon.png',
+  'fonts/dm-sans-latin.woff2',
+  'fonts/manrope-latin.woff2',
+  'fonts/manrope-cyrillic.woff2',
+  'images/mercusys-mr30g.webp',
+  'images/tp-link-tl-wr850n.webp',
   'images/gponlink-og.jpg',
   'images/gponlink-og-v2.jpg',
   'settlements-data.js',
@@ -26,6 +31,7 @@ const publicFiles = [
 await rm(output, { recursive: true, force: true })
 await mkdir(output, { recursive: true })
 await mkdir(new URL('./dist/images/', import.meta.url), { recursive: true })
+await mkdir(new URL('./dist/fonts/', import.meta.url), { recursive: true })
 await mkdir(new URL('./dist/api/', import.meta.url), { recursive: true })
 for (const file of publicFiles) {
   await cp(new URL(`./${file}`, import.meta.url), new URL(`./dist/${file}`, import.meta.url))

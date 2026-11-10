@@ -30,6 +30,7 @@ const mimeTypes = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
+  '.woff2': 'font/woff2',
 }
 const requestsByIp = new Map()
 const escapeHtml = (value) => value.replace(/[&<>"']/g, (character) => ({
