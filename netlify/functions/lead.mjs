@@ -52,12 +52,8 @@ export default async (request) => {
     `<b>Тип:</b> ${escapeHtml(requestType)}`,
     `<b>Ім’я:</b> ${escapeHtml(name)}`,
     `<b>Телефон:</b> <a href="tel:${escapeHtml(phone)}">${escapeHtml(phone)}</a>`,
-    `<b>Область:</b> ${escapeHtml(oblast || '—')}`,
     `<b>Населений пункт:</b> ${escapeHtml(settlement || '—')}`,
-    `<b>Вулиця:</b> ${escapeHtml(clean(payload.street, 120) || '—')}`,
-    `<b>Будинок:</b> ${escapeHtml(clean(payload.building, 30) || '—')}`,
     `<b>Тариф:</b> ${escapeHtml(clean(payload.tariff, 100) || '—')}`,
-    `<b>Коментар:</b> ${escapeHtml(clean(payload.comment, 500) || '—')}`,
   ]
 
   try {

@@ -107,12 +107,8 @@ $fields = [
     '<b>Тип:</b> ' . escape($requestType),
     '<b>Ім’я:</b> ' . escape($name),
     '<b>Телефон:</b> <a href="tel:' . escape($phone) . '">' . escape($phone) . '</a>',
-    '<b>Область:</b> ' . escape($oblast ?: '—'),
     '<b>Населений пункт:</b> ' . escape($settlement ?: '—'),
-    '<b>Вулиця:</b> ' . escape(clean($payload['street'] ?? '', 120) ?: '—'),
-    '<b>Будинок:</b> ' . escape(clean($payload['building'] ?? '', 30) ?: '—'),
     '<b>Тариф:</b> ' . escape(clean($payload['tariff'] ?? '', 100) ?: '—'),
-    '<b>Коментар:</b> ' . escape(clean($payload['comment'] ?? '', 500) ?: '—'),
 ];
 
 $curl = curl_init('https://api.telegram.org/bot' . $token . '/sendMessage');
