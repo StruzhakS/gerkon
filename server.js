@@ -139,7 +139,7 @@ createServer(async (request, response) => {
     return
   }
 
-  if (url.pathname === '/api/lead') {
+  if (url.pathname === '/api/lead' || url.pathname === '/api/lead.php') {
     await handleLead(request, response)
     return
   }
