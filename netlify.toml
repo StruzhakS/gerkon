@@ -1,6 +1,6 @@
 [[redirects]]
   from = "https://www.gponlink.com/*"
-  to = "https://gponlink.com/:splat"
+  to = "https://ukrtelecom.gponlink.com/:splat"
   status = 301
   force = true
 

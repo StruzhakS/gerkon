@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gponlink.com/sitemap.xml
+Sitemap: https://ukrtelecom.gponlink.com/sitemap.xml
