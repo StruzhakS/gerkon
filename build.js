@@ -22,6 +22,7 @@ const publicFiles = [
   'settlements-data.js',
   'robots.txt',
   'sitemap.xml',
+  '.htaccess',
 ]
 
 await rm(output, { recursive: true, force: true })

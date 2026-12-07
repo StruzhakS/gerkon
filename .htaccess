@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# Єдиний індексований хост: ukrtelecom.gponlink.com
+RewriteCond %{HTTP_HOST} ^(www\.)?gponlink\.com$ [NC]
+RewriteRule ^(.*)$ https://ukrtelecom.gponlink.com/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^ukrtelecom\.gponlink\.com$ [NC]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteRule ^(.*)$ https://ukrtelecom.gponlink.com/$1 [R=301,L]
